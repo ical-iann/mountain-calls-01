@@ -55,7 +55,17 @@ function dangerTiles() {
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++)
         danger.set((f.x + dx) + ',' + (f.y + dy), f);
     } else if (f.kind === 'wraith' && dist(f) <= 5) {
-      danger.set(me.x + ',' + me.y, f);
+      // The curse needs line-of-sight: rock # or pine cover % between
+      // the wraith and the player breaks it, so breaking sight behind
+      // cover is a real answer, as the choice panel promises.
+      const steps = Math.max(Math.abs(me.x - f.x), Math.abs(me.y - f.y));
+      let blocked = false;
+      for (let i = 1; i < steps; i++) {
+        const x = Math.round(f.x + (me.x - f.x) * i / steps);
+        const y = Math.round(f.y + (me.y - f.y) * i / steps);
+        if (tile(x, y) === '#' || tile(x, y) === '%') { blocked = true; break; }
+      }
+      if (!blocked) danger.set(me.x + ',' + me.y, f);
     }
   }
   return danger;
