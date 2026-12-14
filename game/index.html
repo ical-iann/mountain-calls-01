@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0f14; color: #e8e3d3;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  #wrap { width: 1280px; height: 800px; margin: 0 auto; padding: 14px 18px;
+    background: radial-gradient(1100px 520px at 50% -80px, #1d2b3a 0, #0b0f14 62%); }
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 1px; color: #ffd479; }
+  h1 small { color: #9fd8c9; font-size: 15px; }
+  #seedbox { font-size: 14px; color: #aebfd0; }
+  #seedbox input { width: 110px; background: #101923; color: #ffd479;
+    border: 1px solid #35506b; padding: 3px 6px; font: inherit; }
+  #quest { margin: 8px 0; padding: 8px 12px; border: 1px solid #6b5830;
+    background: #1a160d; font-size: 16px; line-height: 1.35; }
+  #quest b { color: #ffd479; }
+  #cols { display: flex; gap: 14px; }
+  #map { flex: 0 0 742px; background: #070b10; border: 1px solid #35506b;
+    padding: 10px 14px; font-size: 21px; line-height: 1.18; white-space: pre; }
+  #side { flex: 1; font-size: 14.5px; line-height: 1.42; }
+  .panel { border: 1px solid #35506b; background: #0e1620; padding: 8px 11px; margin-bottom: 10px; }
+  .panel h2 { margin: 0 0 5px; font-size: 15px; color: #9fd8c9; letter-spacing: 1px; }
+  .warn { border-color: #8a4a3a; background: #1d110d; }
+  .warn h2 { color: #ffb59d; }
+  .gold { color: #ffd479; } .dim { color: #8fa3b8; } .bad { color: #ff9d8a; }
+  .good { color: #a8e6a1; } .ice { color: #a5dcff; }
+  #log { min-height: 104px; overflow: hidden; font-size: 13.5px; }
+  footer { margin-top: 9px; font-size: 13.5px; color: #aebfd0; line-height: 1.45; }
+  kbd { background: #1c2a3a; border: 1px solid #35506b; padding: 0 5px; border-radius: 3px; }
+  .at { color: #fff3b0; font-weight: 700; } .foe { color: #ff8f7a; font-weight: 700; }
+  .gear { color: #ffd479; font-weight: 700; } .goal { color: #ffe95e; font-weight: 700; }
+  .wall { color: #5d748c; } .water { color: #6fc3ff; } .cover { color: #7fc97f; }
+  .high { color: #d8b98a; } .danger { color: #ff5f45; background: #3a140d; }
+  .exit { color: #9fd8c9; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS <small>· the ASCII roguelike · @ crosses nine regions</small></h1>
+    <div id="seedbox">seed <input id="seed" value="CALLS-7"> <span class="dim">Enter = new pass</span></div>
+  </header>
+  <div id="quest"></div>
+  <div id="cols">
+    <div id="map" aria-label="ASCII map"></div>
+    <div id="side">
+      <div class="panel" id="status"></div>
+      <div class="panel warn" id="choice"></div>
+      <div class="panel" id="pack"></div>
+      <div class="panel" id="log"></div>
+    </div>
+  </div>
+  <footer id="keys"></footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
